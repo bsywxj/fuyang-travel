@@ -1,0 +1,80 @@
+<!-- 景点详情页 -->
+<view class="container" wx:if="{{spot}}">
+
+  <!-- 景点头图 -->
+  <view class="hero-wrap">
+    <view class="hero-placeholder">{{spot.name}}</view>
+    <view class="hero-overlay">
+      <view class="hero-tags">
+        <text class="hero-tag" wx:for="{{spot.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="hero-rating">★ {{spot.rating}}</view>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">🕐</text>
+      <text class="info-value">{{spot.openTime}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">🎫</text>
+      <text class="info-value">{{spot.ticket}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">📍</text>
+      <text class="info-value">杭州市富阳区</text>
+    </view>
+  </view>
+
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'features' ? 'tab-active' : ''}}" data-tab="features" bindtap="onTabTap">景点特色</view>
+    <view class="tab-item {{currentTab === 'transport' ? 'tab-active' : ''}}" data-tab="transport" bindtap="onTabTap">交通指南</view>
+    <view class="tab-item {{currentTab === 'food' ? 'tab-active' : ''}}" data-tab="food" bindtap="onTabTap">当地美食</view>
+    <view class="tab-item {{currentTab === 'tips' ? 'tab-active' : ''}}" data-tab="tips" bindtap="onTabTap">小贴士</view>
+  </view>
+
+  <!-- Tab 内容 -->
+  <view class="tab-content">
+
+    <!-- 景点特色 -->
+    <view wx:if="{{currentTab === 'features'}}" class="content-section">
+      <text class="desc-text">{{spot.description}}</text>
+      <view class="feature-list">
+        <view class="feature-item" wx:for="{{spot.features}}" wx:key="*this">
+          <view class="feature-dot"></view>
+          <text class="feature-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 交通指南 -->
+    <view wx:if="{{currentTab === 'transport'}}" class="content-section">
+      <view class="transport-card">
+        <text class="transport-text">{{spot.transport}}</text>
+      </view>
+      <view class="nav-btn" bindtap="onNavTap">
+        <text>🗺️ 导航到这里</text>
+      </view>
+    </view>
+
+    <!-- 当地美食 -->
+    <view wx:if="{{currentTab === 'food'}}" class="content-section">
+      <view class="food-card" wx:for="{{spot.food}}" wx:key="name">
+        <view class="food-name">{{item.name}}</view>
+        <text class="food-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <!-- 小贴士 -->
+    <view wx:if="{{currentTab === 'tips'}}" class="content-section">
+      <view class="tips-card">
+        <text class="tips-text">{{spot.tips}}</text>
+      </view>
+    </view>
+
+  </view>
+
+</view>

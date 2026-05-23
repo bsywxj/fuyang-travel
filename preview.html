@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>富阳旅游 - 小程序预览</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #e8e8e8;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 20px 0;
+}
+.phone {
+  width: 375px;
+  height: 780px;
+  background: #f5f7fa;
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  border: 8px solid #1a1a1a;
+  display: flex;
+  flex-direction: column;
+}
+.status-bar {
+  height: 44px;
+  background: linear-gradient(135deg, #2E86AB 0%, #1B5E7B 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-area::-webkit-scrollbar { width: 0; }
+
+/* 首页 */
+.banner {
+  background: linear-gradient(135deg, #2E86AB 0%, #1B5E7B 100%);
+  padding: 20px 16px 16px;
+  color: #fff;
+}
+.banner h1 { font-size: 22px; font-weight: 600; letter-spacing: 1px; }
+.banner p { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+.search-box {
+  display: flex; align-items: center; background: #fff; border-radius: 20px;
+  padding: 10px 14px; margin: 10px 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.search-box span { font-size: 14px; margin-right: 8px; }
+.search-box input {
+  flex: 1; border: none; outline: none; font-size: 14px; background: transparent;
+}
+.search-box .clear { color: #999; cursor: pointer; font-size: 14px; }
+
+.categories {
+  display: flex; gap: 8px; padding: 12px 16px 6px; overflow-x: auto;
+}
+.categories::-webkit-scrollbar { display: none; }
+.cat-tag {
+  white-space: nowrap; padding: 6px 16px; font-size: 13px; color: #666;
+  background: #fff; border-radius: 18px; border: 1px solid #e8e8e8; cursor: pointer;
+  transition: all .2s;
+}
+.cat-tag.active { background: #2E86AB; color: #fff; border-color: #2E86AB; }
+
+.section-title { font-size: 16px; font-weight: 600; color: #333; padding: 14px 16px 8px; }
+
+.recommend-scroll {
+  display: flex; gap: 12px; padding: 0 16px 8px; overflow-x: auto;
+}
+.recommend-scroll::-webkit-scrollbar { display: none; }
+.rec-card { width: 110px; text-align: center; flex-shrink: 0; cursor: pointer; }
+.rec-img {
+  width: 110px; height: 110px; border-radius: 10px; display: flex; align-items: center;
+  justify-content: center; font-size: 28px; color: #fff; font-weight: 600;
+  background: linear-gradient(135deg, #2E86AB, #3DA5D9);
+}
+.rec-card span { display: block; font-size: 13px; color: #333; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-card small { font-size: 11px; color: #f5a623; }
+
+.spot-list { padding: 0 16px; }
+.spot-card {
+  display: flex; background: #fff; border-radius: 10px; padding: 12px;
+  margin-bottom: 10px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); cursor: pointer;
+  transition: transform .15s;
+}
+.spot-card:hover { transform: translateY(-1px); }
+.spot-img {
+  width: 90px; height: 90px; border-radius: 8px; flex-shrink: 0; display: flex;
+  align-items: center; justify-content: center; font-size: 24px; color: #fff;
+  font-weight: 600; background: linear-gradient(135deg, #2E86AB, #3DA5D9);
+}
+.spot-info { flex: 1; margin-left: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.spot-name-row { display: flex; justify-content: space-between; align-items: center; }
+.spot-name-row b { font-size: 15px; color: #333; }
+.spot-name-row small { font-size: 12px; color: #f5a623; }
+.spot-brief { font-size: 12px; color: #888; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.spot-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.spot-tags span { font-size: 10px; padding: 2px 8px; background: #e8f4f8; color: #2E86AB; border-radius: 6px; }
+.spot-ticket { font-size: 11px; color: #666; margin-top: 4px; }
+
+/* 详情页 */
+.detail-page { display: none; }
+.hero {
+  position: relative; height: 220px; background: linear-gradient(135deg, #1B5E7B, #2E86AB, #3DA5D9);
+  display: flex; align-items: center; justify-content: center; font-size: 40px;
+  color: #fff; font-weight: 600; letter-spacing: 2px;
+}
+.hero-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.5));
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.hero-tags { display: flex; gap: 6px; }
+.hero-tags span { font-size: 11px; padding: 2px 10px; background: rgba(255,255,255,0.2); color: #fff; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); }
+.hero-rating { font-size: 16px; color: #f5a623; font-weight: 600; }
+
+.info-card {
+  margin: -18px 16px 0; background: #fff; border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: relative; z-index: 2;
+}
+.info-row { display: flex; align-items: center; padding: 8px 0; }
+.info-row + .info-row { border-top: 1px solid #f0f0f0; }
+.info-row span { font-size: 14px; margin-right: 8px; }
+.info-row small { font-size: 13px; color: #555; }
+
+.tabs { display: flex; padding: 16px 16px 0; }
+.tab {
+  flex: 1; text-align: center; padding: 10px 0; font-size: 14px; color: #888;
+  border-bottom: 2px solid transparent; cursor: pointer; transition: all .2s;
+}
+.tab.active { color: #2E86AB; font-weight: 600; border-bottom-color: #2E86AB; }
+
+.tab-content { padding: 14px 16px; }
+.desc { font-size: 14px; line-height: 1.8; color: #444; margin-bottom: 14px; }
+.feature-item { display: flex; align-items: flex-start; padding: 6px 0; }
+.feature-dot { width: 6px; height: 6px; border-radius: 50%; background: #2E86AB; margin: 7px 10px 0 0; flex-shrink: 0; }
+.feature-item small { font-size: 13px; color: #555; line-height: 1.6; }
+
+.transport-card { background: #fff; border-radius: 8px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+.transport-card p { font-size: 13px; line-height: 1.8; color: #555; }
+.nav-btn { margin-top: 12px; background: #2E86AB; color: #fff; text-align: center; padding: 12px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+
+.food-card { background: #fff; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+.food-card b { font-size: 14px; color: #333; }
+.food-card p { font-size: 12px; color: #888; margin-top: 4px; line-height: 1.5; }
+
+.tips-card { background: #fffbe8; border-radius: 8px; padding: 14px; border: 1px solid #ffe58f; }
+.tips-card p { font-size: 13px; line-height: 1.8; color: #8c6d1f; }
+
+.back-btn {
+  display: inline-block; margin: 16px; padding: 10px 20px; background: #2E86AB;
+  color: #fff; border-radius: 8px; font-size: 14px; cursor: pointer;
+}
+
+.empty { text-align: center; padding: 60px 0; }
+.empty span { font-size: 40px; display: block; margin-bottom: 8px; }
+.empty p { font-size: 14px; color: #999; }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="status-bar" id="statusBar">富阳旅游</div>
+  <div class="scroll-area" id="scrollArea"></div>
+</div>
+
+<script>
+const spots = [
+  { id:'longmen', name:'龙门古镇', category:'古镇古村', tags:['千年古镇','孙权故里','明清建筑'], rating:4.5, brief:'江南地区保存最完好的明清古建筑群之一，孙权后裔聚居地，千年古镇风韵犹存。', ticket:'成人票68元', openTime:'8:00 - 17:00', description:'龙门古镇是江南地区罕见的山乡古镇，距今已有千年历史。古镇内保存着大量明清时期的古建筑，白墙黛瓦、卵石铺路，处处彰显着古越遗风。这里是三国东吴大帝孙权的后裔聚居地，全镇2600多户人家中，孙姓占90%以上。', features:['260余幢明清古建筑保存完好','孙权后裔聚居地，宗族文化深厚','卵石铺就的古巷纵横交错','原住民生活气息浓厚','龙门溪穿镇而过，山水相依'], transport:'杭州西站乘公交至富阳，转乘公交或打车前往（距富阳市区约16公里）；自驾从杭州出发走杭新景高速，龙门出口下，约50分钟车程。', food:[{name:'龙门面筋',desc:'古镇招牌小吃，面筋外酥内软，馅料鲜香'},{name:'龙门油面筋',desc:'不同于普通面筋，口感独特'},{name:'孙权家宴',desc:'据传为孙氏家传菜肴，荤素搭配'},{name:'龙门米酒',desc:'古法酿造的甜米酒，清甜醇厚'}], tips:'建议上午前往，游客较少。古镇内石板路多，穿舒适平底鞋。' },
+  { id:'fuchunjiang', name:'富春江', category:'山水风光', tags:['天下佳山水','富春山居图','江景'], rating:4.7, brief:'"天下佳山水，古今推富春"，黄公望《富春山居图》的灵感之源，钱塘江最美河段。', ticket:'江边免费', openTime:'全天开放', description:'富春江是钱塘江中游河段，从桐庐至富阳一段最为秀美，两岸青山叠翠，江水碧波荡漾，素有"奇山异水，天下独绝"之美誉。', features:['黄公望《富春山居图》实景地','两岸青山如画，江水清澈碧绿','可乘船游览，体验画中行舟','沿线串联多个景点','四季景色各异，秋景尤为迷人'], transport:'富阳城区江滨西大道沿江而建，步行即可欣赏江景；乘船可在东梓关码头登船。', food:[{name:'富春江白鱼',desc:'野生白鱼，肉质细嫩，清蒸最佳'},{name:'富春江江虾',desc:'新鲜江虾白灼或油爆，鲜甜弹牙'},{name:'富阳豆腐皮',desc:'薄如蝉翼，凉拌或做汤皆宜'},{name:'东坞山豆腐干',desc:'富阳特产，口感紧实，酱香浓郁'}], tips:'秋季两岸层林尽染，景色最佳。傍晚可到江滨西大道看日落。' },
+  { id:'huanggongwang', name:'黄公望隐居地', category:'人文古迹', tags:['富春山居图','隐居文化','森林公园'], rating:4.6, brief:'元代画圣黄公望晚年隐居之处，《富春山居图》的诞生地，森林覆盖率超90%。', ticket:'成人票60元', openTime:'8:30 - 17:00', description:'黄公望隐居地位于富阳庙山坞，是元代大画家黄公望晚年隐居并创作《富春山居图》的地方。景区内山峦起伏，溪流潺潺，竹海连绵，古木参天。', features:['《富春山居图》诞生地','森林覆盖率90%以上，天然氧吧','黄公望纪念馆陈列画作复制品','竹海与古木交织','小洞天原址犹存'], transport:'富阳城区乘公交至庙山坞站；自驾走杭新景高速，富阳出口下约20分钟。', food:[{name:'庙山坞笋干',desc:'当地毛竹所制笋干，鲜香爽口'},{name:'富阳烧饼',desc:'梅干菜肉馅烧饼，外酥内软'},{name:'笋尖老鸭煲',desc:'本地鲜笋配老鸭慢炖'},{name:'龙井虾仁',desc:'杭州名菜'}], tips:'建议游览2-3小时。夏季林中蚊虫较多，注意防蚊。' },
+  { id:'guanshan', name:'鹳山', category:'山水风光', tags:['临江公园','春江第一楼','登高望远'], rating:4.3, brief:'富阳城区标志性地标，一山临江而立，登顶可俯瞰富春江全景。', ticket:'免费', openTime:'全天开放', description:'鹳山位于富阳城区富春江畔，因山形似俯瞰江面的鹳鸟而得名。山上有春江第一楼、龟川阁等古建筑，山下有严子陵垂钓处遗迹。', features:['城区内即可到达，交通便利','登顶可观富春江全景','春江第一楼为古建精品','山下严子陵垂钓遗迹','春日樱花烂漫'], transport:'富阳城区内，步行或公交可达。', food:[{name:'桂花糕',desc:'时令糕点'},{name:'富阳小笼包',desc:'皮薄馅多汁鲜'},{name:'油条豆浆',desc:'经典早餐'},{name:'猫耳朵',desc:'面食小吃，汤鲜味美'}], tips:'免费景点，适合晨练或傍晚散步。建议傍晚看日落。' },
+  { id:'xinshadao', name:'新沙岛', category:'田园休闲', tags:['江心绿洲','亲子游','烧烤露营'], rating:4.4, brief:'富春江中的江心岛，田园风光与休闲娱乐兼具，杭州人周末后花园。', ticket:'上岛免费', openTime:'渡轮约半小时一班', description:'新沙岛是富春江中的一座江心岛，面积约4.12平方公里，被誉为"富春江上的绿洲"。岛上没有汽车，只有自行车和电瓶车穿行其间。', features:['富春江中江心岛，需渡轮前往','岛上无汽车，环境清幽','大片的桑园果园','烧烤、露营、骑行一体化','荷花盛开的夏季尤为美丽'], transport:'富阳城区至新沙渡口乘渡轮上岛（渡轮约10分钟）。', food:[{name:'新沙岛农家菜',desc:'正宗农家菜，时蔬河鲜为主'},{name:'桑果',desc:'5-6月可采摘桑葚'},{name:'烤全羊',desc:'需提前预约'},{name:'荷叶饭',desc:'夏季用岛上荷叶包裹蒸制'}], tips:'建议安排半天至一天。夏季注意防晒防蚊。' },
+  { id:'dongziguan', name:'东梓关', category:'古镇古村', tags:['网红村落','杭派民居','江景古村'], rating:4.5, brief:'因"最美回迁房"走红的江畔古村，白墙黛瓦倒映江面，宛如水墨画卷。', ticket:'免费', openTime:'全天开放', description:'东梓关因吴冠中笔下江南白墙黛瓦的民居设计而走红网络，被誉为"中国最美回迁房"。新建的杭派民居白墙灰瓦，错落有致，与江面倒影相映成趣。', features:['网红杭派民居','富春江畔，江景与民居相映成画','古村老街保存传统肌理','适合摄影打卡','休闲民宿可供住宿体验'], transport:'富阳城区公交或打车前往场口镇东梓关（约30分钟）。', food:[{name:'东梓关江鲜',desc:'富春江新鲜河鱼'},{name:'场口米粿',desc:'当地传统小吃'},{name:'场口馄饨',desc:'皮薄馅鲜'},{name:'富春江螺蛳',desc:'春季螺蛳肥美'}], tips:'清晨或傍晚光线最佳，适合摄影。' },
+  { id:'yonganshan', name:'永安山', category:'户外运动', tags:['滑翔伞','山顶露营','星空'], rating:4.4, brief:'华东知名滑翔伞基地，山顶视野开阔，露营观星绝佳去处。', ticket:'免门票', openTime:'全天开放', description:'永安山海拔410米，山顶地势平坦开阔，是华东地区知名的滑翔伞飞行基地。即使不飞伞，山顶也是绝佳的露营观星点。', features:['华东知名滑翔伞基地','山顶平坦开阔，360度全景视野','露营观星绝佳地点','春季杜鹃花海','徒步登山约1小时'], transport:'富阳城区至永安山约40分钟车程；自驾导航"永安山滑翔基地"。', food:[{name:'农家土鸡煲',desc:'山脚下农家乐招牌菜'},{name:'时令山珍',desc:'春笋、蕨菜等山野时蔬'},{name:'柴火灶米饭',desc:'农家柴火大锅饭'},{name:'自烤红薯',desc:'秋冬农家自种红薯'}], tips:'滑翔伞需提前一天预约。露营注意保暖。' },
+  { id:'anxishan', name:'安顶山', category:'田园休闲', tags:['云海日出','茶园','自驾'], rating:4.3, brief:'富阳最高峰之一，云海日出壮观，高山茶园品质上乘。', ticket:'免费', openTime:'全天开放', description:'安顶山海拔近800米，清晨常现壮观的云海日出。山上种植有大片高山茶园，安顶云雾茶因高海拔云雾滋养而品质上乘。', features:['壮观的云海日出','高山茶园，安顶云雾茶','盘山公路适合自驾骑行','可远眺富春江','夏季避暑胜地'], transport:'富阳城区自驾约1小时。山路弯多坡陡，新手谨慎驾驶。', food:[{name:'安顶云雾茶',desc:'高山云雾茶，清香甘醇'},{name:'高山笋干',desc:'毛竹笋制，鲜嫩爽口'},{name:'农家腊肉',desc:'高山农家自制'},{name:'高山蔬菜',desc:'无污染种植，口感清甜'}], tips:'看云海日出需清晨4-5点到达山顶。秋冬云海出现概率最高。' },
+  { id:'tongzhou', name:'通天飞瀑', category:'山水风光', tags:['瀑布','溶洞','避暑'], rating:4.2, brief:'富阳境内最大的天然瀑布，落差百余米，溶洞瀑布相映成趣。', ticket:'成人票45元', openTime:'8:00 - 16:30', description:'通天飞瀑位于富阳胥口镇，瀑布从百余米高的悬崖上飞泻而下。景区内还有溶洞可探，夏季洞内凉爽宜人。', features:['富阳最大天然瀑布','溶洞奇观与瀑布相映','夏季天然空调','周边山溪清澈','人少景美'], transport:'富阳城区自驾约40分钟，导航"通天飞瀑景区"。', food:[{name:'胥口河鲜',desc:'山溪小鱼虾'},{name:'农家豆腐',desc:'石磨手工豆腐'},{name:'笋干烧肉',desc:'毛竹笋干配五花肉'},{name:'山泉水泡茶',desc:'天然山泉水泡当地茶叶'}], tips:'雨后瀑布水量大最壮观。夏季避暑首选，洞内约18度。' },
+  { id:'fuyangbo', name:'富阳博物馆', category:'人文古迹', tags:['富春山居','文化体验','免费'], rating:4.2, brief:'以《富春山居图》为主题的现代博物馆，了解富阳历史文化的最佳去处。', ticket:'免费（需预约）', openTime:'周二至周日 9:00 - 16:30', description:'富阳博物馆（富春山馆）由普利兹克奖得主王澍设计，建筑本身就是一件艺术品。馆内常设展览以《富春山居图》和富阳历史文化为主线。', features:['王澍设计建筑','《富春山居图》主题展陈','免费开放','多媒体互动体验丰富','建筑与山水融为一体'], transport:'富阳城区江滨西大道，步行或公交可达。', food:[{name:'博物馆周边餐厅',desc:'江滨西大道沿线各类餐饮'},{name:'富阳特色糕点',desc:'附近商店可购伴手礼'},{name:'桂花栗子羹',desc:'秋冬时令甜品'},{name:'富阳大饼',desc:'传统碳烤大饼'}], tips:'需在微信公众号提前预约。建议游览1-2小时。' }
+];
+
+const categories = ['全部','古镇古村','山水风光','人文古迹','田园休闲','户外运动'];
+let activeCategory = '全部';
+let currentSpot = null;
+let currentDetailTab = 'features';
+
+function renderHome(keyword) {
+  const statusBar = document.getElementById('statusBar');
+  statusBar.textContent = '富阳旅游';
+  
+  let filtered = spots;
+  if (keyword && keyword.trim()) {
+    const kw = keyword.trim().toLowerCase();
+    filtered = spots.filter(s => s.name.toLowerCase().includes(kw) || s.brief.toLowerCase().includes(kw) || s.category.toLowerCase().includes(kw) || s.tags.some(t => t.toLowerCase().includes(kw)));
+  } else if (activeCategory !== '全部') {
+    filtered = spots.filter(s => s.category === activeCategory);
+  }
+
+  const recommend = [...spots].sort((a,b) => b.rating - a.rating).slice(0,5);
+  
+  let html = `
+    <div class="banner">
+      <h1>富阳旅游</h1>
+      <p>发现富春山居之美</p>
+    </div>
+    <div class="search-box">
+      <span>🔍</span>
+      <input id="searchInput" placeholder="搜索景点、美食、关键词" value="${keyword||''}">
+      ${keyword ? '<span class="clear" onclick="renderHome()">✕</span>' : ''}
+    </div>
+    <div class="categories">
+      ${categories.map(c => `<span class="cat-tag ${activeCategory===c?'active':''}" onclick="setCategory('${c}')">${c}</span>`).join('')}
+    </div>`;
+
+  if (!keyword && activeCategory === '全部') {
+    html += `<div class="section-title">✨ 精选推荐</div>
+    <div class="recommend-scroll">
+      ${recommend.map(s => `<div class="rec-card" onclick="renderDetail('${s.id}')">
+        <div class="rec-img">${s.name[0]}</div>
+        <span>${s.name}</span><small>★ ${s.rating}</small>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  html += `<div class="section-title" style="margin-top:8px">🏔️ 景点列表</div><div class="spot-list">
+    ${filtered.map(s => `<div class="spot-card" onclick="renderDetail('${s.id}')">
+      <div class="spot-img">${s.name[0]}</div>
+      <div class="spot-info">
+        <div class="spot-name-row"><b>${s.name}</b><small>★ ${s.rating}</small></div>
+        <div class="spot-brief">${s.brief}</div>
+        <div class="spot-tags">${s.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        <div class="spot-ticket">🎫 ${s.ticket}</div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+
+  if (filtered.length === 0) {
+    html += '<div class="empty"><span>🏖️</span><p>未找到相关景点</p></div>';
+  }
+
+  document.getElementById('scrollArea').innerHTML = html;
+  document.getElementById('searchInput').addEventListener('input', function(e) {
+    renderHome(e.target.value);
+  });
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderHome();
+}
+
+function renderDetail(id) {
+  const spot = spots.find(s => s.id === id);
+  if (!spot) return;
+  currentSpot = spot;
+  currentDetailTab = 'features';
+  
+  document.getElementById('statusBar').textContent = spot.name;
+  
+  let html = `
+    <div class="hero">${spot.name}
+      <div class="hero-overlay">
+        <div class="hero-tags">${spot.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        <div class="hero-rating">★ ${spot.rating}</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-row"><span>🕐</span><small>${spot.openTime}</small></div>
+      <div class="info-row"><span>🎫</span><small>${spot.ticket}</small></div>
+      <div class="info-row"><span>📍</span><small>杭州市富阳区</small></div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('features',this)">景点特色</div>
+      <div class="tab" onclick="switchTab('transport',this)">交通指南</div>
+      <div class="tab" onclick="switchTab('food',this)">当地美食</div>
+      <div class="tab" onclick="switchTab('tips',this)">小贴士</div>
+    </div>
+    <div class="tab-content" id="tabContent"></div>
+    <div style="padding:16px"><div class="back-btn" onclick="renderHome()">← 返回首页</div></div>`;
+
+  document.getElementById('scrollArea').innerHTML = html;
+  renderTabContent('features');
+}
+
+function switchTab(tab, el) {
+  currentDetailTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderTabContent(tab);
+}
+
+function renderTabContent(tab) {
+  const s = currentSpot;
+  if (!s) return;
+  const el = document.getElementById('tabContent');
+  if (tab === 'features') {
+    el.innerHTML = `<div class="desc">${s.description}</div>${s.features.map(f => `<div class="feature-item"><div class="feature-dot"></div><small>${f}</small></div>`).join('')}`;
+  } else if (tab === 'transport') {
+    el.innerHTML = `<div class="transport-card"><p>${s.transport}</p></div><div class="nav-btn">🗺️ 导航到这里</div>`;
+  } else if (tab === 'food') {
+    el.innerHTML = s.food.map(f => `<div class="food-card"><b>${f.name}</b><p>${f.desc}</p></div>`).join('');
+  } else if (tab === 'tips') {
+    el.innerHTML = `<div class="tips-card"><p>${s.tips}</p></div>`;
+  }
+}
+
+renderHome();
+</script>
+</body>
+</html>

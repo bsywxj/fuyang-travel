@@ -1,0 +1,93 @@
+<!-- 富阳旅游首页 -->
+<view class="container">
+
+  <!-- 顶部横幅 -->
+  <view class="banner">
+    <view class="banner-text">
+      <text class="banner-title">富阳旅游</text>
+      <text class="banner-sub">发现富春山居之美</text>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-section">
+    <view class="search-box">
+      <view class="search-icon">🔍</view>
+      <input
+        class="search-input"
+        placeholder="搜索景点、美食、关键词"
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindfocus="onSearchFocus"
+        confirm-type="search"
+      />
+      <view class="search-clear" wx:if="{{keyword}}" bindtap="onSearchClear">✕</view>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view
+      class="category-tag {{activeCategory === item ? 'category-active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="*this"
+      data-category="{{item}}"
+      bindtap="onCategoryTap"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 推荐横幅（非搜索状态） -->
+  <view class="recommend-section" wx:if="{{!keyword && activeCategory === '全部'}}">
+    <view class="section-title">✨ 精选推荐</view>
+    <scroll-view class="recommend-scroll" scroll-x enable-flex>
+      <view class="recommend-card"
+        wx:for="{{recommendList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onSpotTap"
+      >
+        <view class="recommend-img-wrap">
+          <view class="recommend-placeholder">{{item.name[0]}}</view>
+        </view>
+        <text class="recommend-name">{{item.name}}</text>
+        <view class="recommend-rating">★ {{item.rating}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 景点列表 -->
+  <view class="section-title" style="margin-top: 16rpx;">🏔️ 景点列表</view>
+  <view class="spot-list">
+    <view class="spot-card"
+      wx:for="{{spotList}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onSpotTap"
+    >
+      <view class="spot-img-wrap">
+        <view class="spot-placeholder">{{item.name[0]}}</view>
+      </view>
+      <view class="spot-info">
+        <view class="spot-name-row">
+          <text class="spot-name">{{item.name}}</text>
+          <text class="spot-rating">★ {{item.rating}}</text>
+        </view>
+        <text class="spot-brief">{{item.brief}}</text>
+        <view class="spot-tags">
+          <text class="spot-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+        <view class="spot-meta">
+          <text class="spot-ticket">{{item.ticket === '免费' ? '🆓 免费' : '🎫 ' + item.ticket}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{spotList.length === 0}}">
+    <text class="empty-icon">🏖️</text>
+    <text class="empty-text">未找到相关景点，换个关键词试试</text>
+  </view>
+
+</view>
